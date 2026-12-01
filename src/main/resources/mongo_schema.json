@@ -1,0 +1,177 @@
+{
+  "database": "blood_donation_system",
+  "collections": {
+    "users": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["name", "age", "gender", "phone", "email", "address", "userType"],
+          "properties": {
+            "_id": { "bsonType": "objectId" },
+            "sqlId": { "bsonType": "int", "description": "Reference to Oracle SQL UserID" },
+            "name": { "bsonType": "string", "minLength": 1, "maxLength": 100 },
+            "age": { "bsonType": "int", "minimum": 18, "maximum": 65 },
+            "gender": { "enum": ["Male", "Female", "Other"] },
+            "phone": { "bsonType": "string", "pattern": "^[0-9]{10,15}$" },
+            "email": { "bsonType": "string", "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$" },
+            "address": { "bsonType": "string" },
+            "userType": { "enum": ["Donor", "Hospital", "Admin"] },
+            "createdAt": { "bsonType": "date" },
+            "updatedAt": { "bsonType": "date" }
+          }
+        }
+      }
+    },
+    "bloodGroups": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["bloodGroupName"],
+          "properties": {
+            "_id": { "bsonType": "objectId" },
+            "sqlId": { "bsonType": "int" },
+            "bloodGroupName": { "enum": ["O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"] }
+          }
+        }
+      }
+    },
+    "locations": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["city", "area"],
+          "properties": {
+            "_id": { "bsonType": "objectId" },
+            "sqlId": { "bsonType": "int" },
+            "city": { "bsonType": "string", "minLength": 1 },
+            "area": { "bsonType": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "donors": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["userId", "bloodGroupId", "availabilityStatus"],
+          "properties": {
+            "_id": { "bsonType": "objectId" },
+            "sqlId": { "bsonType": "int" },
+            "userId": { "bsonType": "objectId" },
+            "bloodGroupId": { "bsonType": "objectId" },
+            "availabilityStatus": { "enum": ["Available", "Unavailable", "Recently Donated"] },
+            "lastDonationDate": { "bsonType": "date" },
+            "donationHistory": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "object",
+                "properties": {
+                  "donationId": { "bsonType": "objectId" },
+                  "date": { "bsonType": "date" },
+                  "units": { "bsonType": "int" }
+                }
+              }
+            },
+            "createdAt": { "bsonType": "date" },
+            "updatedAt": { "bsonType": "date" }
+          }
+        }
+      }
+    },
+    "hospitals": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["userId", "locationId", "hospitalName", "contactNo"],
+          "properties": {
+            "_id": { "bsonType": "objectId" },
+            "sqlId": { "bsonType": "int" },
+            "userId": { "bsonType": "objectId" },
+            "locationId": { "bsonType": "objectId" },
+            "hospitalName": { "bsonType": "string", "minLength": 1 },
+            "contactNo": { "bsonType": "string", "pattern": "^[0-9]{10,15}$" },
+            "createdAt": { "bsonType": "date" },
+            "updatedAt": { "bsonType": "date" }
+          }
+        }
+      }
+    },
+    "admins": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["userId", "accessLevel"],
+          "properties": {
+            "_id": { "bsonType": "objectId" },
+            "sqlId": { "bsonType": "int" },
+            "userId": { "bsonType": "objectId" },
+            "accessLevel": { "enum": ["SuperAdmin", "ModeratorAdmin", "ViewOnlyAdmin"] },
+            "createdAt": { "bsonType": "date" }
+          }
+        }
+      }
+    },
+    "bloodRequests": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["hospitalId", "bloodGroupId", "unitsRequired", "requestDate", "urgencyLevel", "status"],
+          "properties": {
+            "_id": { "bsonType": "objectId" },
+            "sqlId": { "bsonType": "int" },
+            "hospitalId": { "bsonType": "objectId" },
+            "bloodGroupId": { "bsonType": "objectId" },
+            "unitsRequired": { "bsonType": "int", "minimum": 1 },
+            "requestDate": { "bsonType": "date" },
+            "urgencyLevel": { "enum": ["Low", "Medium", "High", "Critical"] },
+            "status": { "enum": ["Pending", "Partial", "Completed", "Cancelled"] },
+            "unitsFulfilled": { "bsonType": "int" },
+            "donations": {
+              "bsonType": "array",
+              "items": { "bsonType": "objectId" }
+            },
+            "createdAt": { "bsonType": "date" },
+            "updatedAt": { "bsonType": "date" }
+          }
+        }
+      }
+    },
+    "donations": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["donorId", "requestId", "donationDate", "unitsDonated", "status"],
+          "properties": {
+            "_id": { "bsonType": "objectId" },
+            "sqlId": { "bsonType": "int" },
+            "donorId": { "bsonType": "objectId" },
+            "requestId": { "bsonType": "objectId" },
+            "donationDate": { "bsonType": "date" },
+            "unitsDonated": { "bsonType": "int", "minimum": 1 },
+            "status": { "enum": ["Successful", "Failed", "Pending", "Declined"] },
+            "notes": { "bsonType": "string" },
+            "createdAt": { "bsonType": "date" }
+          }
+        }
+      }
+    },
+    "notifications": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["userId", "message", "dateSent"],
+          "properties": {
+            "_id": { "bsonType": "objectId" },
+            "sqlId": { "bsonType": "int" },
+            "userId": { "bsonType": "objectId" },
+            "requestId": { "bsonType": "objectId" },
+            "message": { "bsonType": "string", "maxLength": 500 },
+            "dateSent": { "bsonType": "date" },
+            "isRead": { "bsonType": "bool" },
+            "type": { "enum": ["DonationRequest", "RequestUpdate", "DonationConfirmation", "SystemAlert"] }
+          }
+        }
+      }
+    }
+  }
+}

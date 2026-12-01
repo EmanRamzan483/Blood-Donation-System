@@ -1,0 +1,28 @@
+# Compiled class files
+target/
+*.class
+
+# Maven
+.mvn/
+*.jar
+!**/ojdbc11*.jar
+
+# IDE files
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+*.eclipse
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+*.env
+config.properties
