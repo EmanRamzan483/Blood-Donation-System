@@ -15,9 +15,13 @@ import java.util.List;
 public class OracleConnection {
     private static final Logger logger = LoggerFactory.getLogger(OracleConnection.class);
 
-    private static final String URL = "jdbc:oracle:thin:@localhost:1521/XEPDB1";
-    private static final String USERNAME = "bloodbank";
-    private static final String PASSWORD = "BloodBank123"; // ← SET THIS to your Oracle system password
+    private static final String URL =
+        "jdbc:oracle:thin:@localhost:1521/XEPDB1";
+
+private static final String USERNAME = "bloodbank";
+
+private static final String PASSWORD =
+        System.getenv("ORACLE_PASSWORD"); 
     private static final int POOL_SIZE = 5;
 
     private static OracleConnection instance;
